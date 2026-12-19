@@ -23,7 +23,7 @@ export function Contacts() {
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2 h-8.5 sm:h-10 rounded-[0.55rem] bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-[13px] sm:text-sm text-neutral-700 dark:text-neutral-300 hover:border-neutral-300 dark:hover:border-neutral-600 hover:shadow-sm dark:hover:shadow-neutral-900/50 transition-all active:scale-95"
+              className="surface flex items-center gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2 h-8.5 sm:h-10 rounded-[0.55rem] text-[13px] sm:text-sm text-neutral-700 dark:text-neutral-300 active:scale-95"
             >
               {typeof link.icon === "string" ? (
                 <span className="text-sm sm:text-base">{link.icon}</span>
