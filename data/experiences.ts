@@ -2,6 +2,23 @@ import { Experience } from '@/types';
 
 export const experiences: Experience[] = [
   {
+    id: 0,
+    role: "Software Developer",
+    company: "Navtech",
+    location: "Hyderabad, India",
+    period: "Sep 2026 - Present",
+    type: "Full-time",
+    highlights: [
+      "Work on client products across a NestJS, Prisma, and PostgreSQL backend, a Next.js admin panel, and React Native apps for iOS and Android.",
+      "Hardened authentication on an IoT device platform: made one-time-code login safe under concurrent requests using atomic updates and Postgres advisory locks, and added server-side sessions with refresh-token rotation and reuse detection.",
+      "Built Postgres-backed rate limiting shared across API instances with no new dependency, and an append-only admin audit log enforced by a database trigger.",
+      "Kept older app versions working through API and schema changes by running new and deprecated login routes side by side and writing backward-compatible migrations.",
+      "Built background Bluetooth connectivity for iOS and Android, with automatic reconnects in under a second after a device reset in client QA.",
+      "Cut idle re-renders on a busy device screen from 131 to 1 by adding an opt-in value-only mode to a shared Bluetooth hook.",
+      "Built an in-app quotation flow for a solar customer app, with OTP acceptance, a terms consent gate, and a PDF viewer that caches only valid files and clears them at logout."
+    ]
+  },
+  {
     id: 1,
     role: "Software Developer",
     company: "QuadB Technologies",
@@ -21,7 +38,7 @@ export const experiences: Experience[] = [
     role: "React JS Intern",
     company: "QuadB Technologies",
     location: "Remote",
-    period: "May 2024 – Nov 2024",
+    period: "May 2024 - Nov 2024",
     type: "Internship",
     highlights: [
   "Worked on a DeFi web platform, building and refining user-facing features using React, Redux Toolkit, Tailwind CSS, and SCSS.",

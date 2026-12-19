@@ -4,7 +4,7 @@ export interface PersonalInfo {
   location: string;
   tagline: string;
   description: string;
-  description2:string;
+  openTo: string;
   email: string;
   github: string;
   linkedin: string;
