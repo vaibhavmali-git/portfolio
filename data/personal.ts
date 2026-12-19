@@ -5,11 +5,9 @@ export const personalInfo: PersonalInfo = {
   title: "Software Developer",
   location: "Maharashtra, India",
   tagline: "Software Developer specialized in *full-stack* development.",
-description: "Previously worked at *QuadB Technologies* building frontend and *full-stack features* using *React, Next.js,* and *TypeScript*.",
-
-description2:
-"Currently *open to opportunities* in full-stack and frontend development.",
+description: "Currently a Software Developer at *Navtech*, building *full-stack features* across *NestJS, PostgreSQL, React,* and *React Native*.",
+  openTo: "Open to *full-stack*, *backend*, and *frontend* roles.",
   email: "vaibhavmali.dev@gmail.com",
-  github: "https://github.com/vaibhavmali",
-  linkedin: "https://linkedin.com/in/vaibhavmali"
+  github: "https://github.com/vaibhavmali-git",
+  linkedin: "https://www.linkedin.com/in/vaibhavmali-li/"
 };

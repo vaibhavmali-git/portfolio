@@ -76,7 +76,7 @@ export function Hero() {
           </p>
 
           <p className="text-sm sm:text-base leading-relaxed opacity-90 text-neutral-900 dark:text-neutral-200 max-w-xl">
-            {renderFormattedText(personalInfo.description2)}
+            {renderFormattedText(personalInfo.openTo)}
           </p>
         </div>
 
