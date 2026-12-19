@@ -66,8 +66,12 @@ export function Experience() {
             </div>
 
             <div>
-              {experiences.map((exp) => (
-                <ExperienceCard key={exp.id} experience={exp} />
+              {experiences.map((exp, idx) => (
+                <ExperienceCard
+                  key={exp.id}
+                  experience={exp}
+                  sameCompanyAsPrevious={idx > 0 && experiences[idx - 1].company === exp.company}
+                />
               ))}
             </div>
           </motion.div>
