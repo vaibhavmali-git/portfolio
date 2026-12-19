@@ -43,7 +43,9 @@ export function Hero() {
 
   return (
     <section id="home" className="space-y-6 scroll-mt-20 pt-2.5">
-      <div className="w-18 h-18 rounded-xl overflow-hidden border border-neutral-200 dark:border-neutral-700 shadow-lg">
+      <div className="relative w-18 h-18">
+        <div aria-hidden="true" className="hero-glow absolute -inset-5 -z-10 rounded-full" />
+        <div className="w-18 h-18 rounded-xl overflow-hidden border border-white/80 dark:border-neutral-700 shadow-lg">
         <Image
           src="/images/profile.webp"
           alt={`${personalInfo.name} profile photo`}
@@ -51,6 +53,7 @@ export function Hero() {
           height={80}
           className="object-cover"
         />
+        </div>
       </div>
 
       <div className="space-y-4">
@@ -87,7 +90,7 @@ export function Hero() {
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center w-8.5 h-8.5 sm:w-10 sm:h-10 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-[0.55rem] text-neutral-700 dark:text-neutral-300 dark:hover:border-neutral-600 hover:shadow-sm dark:hover:shadow-neutral-900/50 shrink-0 active:scale-90 duration-200 transition-all"
+              className="surface flex items-center justify-center w-8.5 h-8.5 sm:w-10 sm:h-10 rounded-[0.55rem] text-neutral-700 dark:text-neutral-300 shrink-0 active:scale-90 duration-200 transition-all"
               aria-label={link.name}
             >
               <span className="shrink-0 scale-90 sm:scale-100">

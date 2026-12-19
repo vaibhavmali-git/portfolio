@@ -18,7 +18,7 @@ export function Education() {
         {education.map((edu) => (
           <div
             key={edu.id}
-            className="p-4 sm:p-5 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl hover:border-neutral-300 dark:hover:border-neutral-600 shadow-sm"
+            className="surface p-4 sm:p-5 rounded-xl"
           >
             <div className="flex items-start gap-3 mb-2 sm:mb-3">
               <div className="flex-1">
@@ -39,7 +39,7 @@ export function Education() {
                 </p>
 
                 {edu.cgpa && (
-                  <span className="px-2 sm:px-3 py-0.5 sm:py-1 text-neutral-500 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-700/30 text-[10px] sm:text-xs font-medium rounded-md">
+                  <span className="px-2.5 sm:px-3 py-0.5 sm:py-1 text-neutral-600 dark:text-neutral-300 bg-white/70 dark:bg-white/5 border border-neutral-200/80 dark:border-transparent text-[10px] sm:text-xs font-medium rounded-md">
                     CGPA: {edu.cgpa}
                   </span>
                 )}

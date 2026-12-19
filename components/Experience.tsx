@@ -4,6 +4,21 @@ import { motion } from "framer-motion";
 import { experiences } from "@/data/experiences";
 import { ExperienceCard } from "./ui/ExperienceCard";
 import { Education } from "./Education";
+import type { Experience as ExperienceItem } from "@/types";
+
+// Group consecutive roles at the same company into one card.
+const companyGroups = experiences.reduce<{ company: string; roles: ExperienceItem[] }[]>(
+  (groups, exp) => {
+    const last = groups[groups.length - 1];
+    if (last && last.company === exp.company) {
+      last.roles.push(exp);
+    } else {
+      groups.push({ company: exp.company, roles: [exp] });
+    }
+    return groups;
+  },
+  [],
+);
 
 export function Experience() {
   const [activeTab, setActiveTab] = useState<"experience" | "education">(
@@ -18,13 +33,13 @@ export function Experience() {
   return (
     <section id="experience" className="space-y-8 scroll-mt-20">
       <div className="w-full">
-        <div className="flex w-full p-1.5 bg-[#FBFAF4] dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl backdrop-blur-sm">
+        <div className="surface flex w-full p-1.5 rounded-xl">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`
-                relative flex-1 py-2 text-xs sm:text-sm   font-medium rounded-lg transition-colors duration-200 z-10 outline-none cursor-pointer text-center
+                relative flex-1 py-2 text-xs sm:text-sm font-medium rounded-lg transition-colors duration-200 z-10 outline-none cursor-pointer text-center
                 ${
                   activeTab === tab.id
                     ? "text-neutral-900 dark:text-neutral-100"
@@ -35,7 +50,7 @@ export function Experience() {
               {activeTab === tab.id && (
                 <motion.div
                   layoutId="active-tab-bg"
-                  className="absolute inset-0 bg-white dark:bg-neutral-700/40 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-600/40"
+                  className="absolute inset-0 bg-white dark:bg-white/8 rounded-lg shadow-sm border border-neutral-200/80 dark:border-transparent"
                   transition={{ type: "spring", stiffness: 300, damping: 30 }}
                   style={{ zIndex: -1 }}
                 />
@@ -65,12 +80,12 @@ export function Experience() {
               </p>
             </div>
 
-            <div>
-              {experiences.map((exp, idx) => (
+            <div className="space-y-4 sm:space-y-5">
+              {companyGroups.map((group) => (
                 <ExperienceCard
-                  key={exp.id}
-                  experience={exp}
-                  sameCompanyAsPrevious={idx > 0 && experiences[idx - 1].company === exp.company}
+                  key={group.company}
+                  company={group.company}
+                  roles={group.roles}
                 />
               ))}
             </div>
