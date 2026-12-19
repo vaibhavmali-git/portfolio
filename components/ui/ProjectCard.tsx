@@ -16,10 +16,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
     .map((point) => (point.endsWith(".") ? point : `${point}.`));
 
   return (
-    <div className="group bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col h-full shadow-sm">
+    <div className="group surface rounded-2xl overflow-hidden flex flex-col h-full">
       {project.thumbnail && (
         <div className="p-4 sm:p-5 pb-0 sm:pb-0">
-          <div className="relative w-full aspect-video rounded-lg overflow-hidden bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-[rgb(60,60,60)]">
+          <div className="relative w-full aspect-video rounded-lg overflow-hidden bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-white/5">
 
             <Image
               src={project.thumbnail}
@@ -45,7 +45,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-lg text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:text-neutral-900 dark:hover:text-neutral-200 hover:border-neutral-300 dark:hover:border-neutral-600 active:scale-95 duration-200 transition-all"
+                  className="flex items-center gap-1.5 px-3 py-1.5 bg-white/80 dark:bg-white/5 border border-neutral-200/80 dark:border-transparent rounded-lg text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:text-neutral-900 dark:hover:text-neutral-200 hover:border-neutral-300 dark:hover:border-neutral-600 active:scale-95 duration-200 transition-all"
                   aria-label="View on GitHub"
                 >
                   <GithubLogo size={15} weight="regular" />
@@ -57,7 +57,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-lg text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:text-neutral-900 dark:hover:text-neutral-200 hover:border-neutral-300 dark:hover:border-neutral-600 active:scale-95 duration-200 transition-all"
+                  className="flex items-center gap-1.5 px-3 py-1.5 bg-white/80 dark:bg-white/5 border border-neutral-200/80 dark:border-transparent rounded-lg text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:text-neutral-900 dark:hover:text-neutral-200 hover:border-neutral-300 dark:hover:border-neutral-600 active:scale-95 duration-200 transition-all"
                   aria-label="View live demo"
                 >
                   <ArrowCircleUpRight size={16} weight="regular" />
@@ -84,12 +84,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </ul>
         </div>
 
-        <div className="mt-auto pt-4 border-t border-neutral-100 dark:border-neutral-800">
+        <div className="mt-auto pt-4 border-t border-neutral-200/60 dark:border-white/5">
           <div className="flex flex-wrap gap-1.5 sm:gap-2">
             {techStack.map((tech, index) => (
               <span
                 key={index}
-                className="px-1.5 py-0.5 sm:px-2 sm:py-1 text-[10px] sm:text-[11px] font-medium rounded-md text-neutral-600 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-700/30    tracking-tight leading-none"
+                className="px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-medium rounded-md text-neutral-600 dark:text-neutral-400 bg-white/70 dark:bg-white/5 border border-neutral-200/80 dark:border-transparent tracking-tight leading-none"
               >
                 {tech}
               </span>
